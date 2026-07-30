@@ -14,6 +14,17 @@ Flo is a CRED/PhonePe-style digital wallet covering the full core loop of a cons
 
 ---
 
+## Screenshots
+
+<p>
+  <img src="./assets/screenshots/home.png" width="200" />
+  <img src="./assets/screenshots/send-money.png" width="200" />
+  <img src="./assets/screenshots/analytics.png" width="200" />
+  <img src="./assets/screenshots/qr-scanner.png" width="200" />
+</p>
+
+---
+
 ## Features
 
 - **Biometric Authentication** — Face ID / fingerprint gate on app launch via `expo-local-authentication`, with graceful fallback on devices without biometric hardware
@@ -83,6 +94,7 @@ The analytics charts (donut + bar) are built with `react-native-svg` directly ra
 ### Gesture-Driven Payment Confirmation
 
 The Send Money confirmation screen uses `react-native-gesture-handler` + `react-native-reanimated` for a slide-to-confirm interaction (the same UX pattern used by PhonePe/GPay for payment authorization) rather than a plain button — including:
+
 - Gesture disabled during processing and after completion (prevents double-submission)
 - Hardware back button blocked mid-transaction via `BackHandler`
 - Threshold-based release detection (85% of track width) with spring-back on incomplete gestures
