@@ -43,6 +43,8 @@ export default function HomeScreen({ navigation }: any) {
   const handleAction = (id: string) => {
     if (id === "send") {
       navigation.navigate("SendMoneyFlow");
+    } else if (id === "scan") {
+      navigation.navigate("SendMoneyFlow", { screen: "QRScan" });
     } else {
       console.log("Action pressed:", id);
     }
