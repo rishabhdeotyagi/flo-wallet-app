@@ -15,7 +15,8 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Flo needs camera access to scan QR codes for payments."
+        "NSCameraUsageDescription": "Flo needs camera access to scan QR codes for payments.",
+        "UIBackgroundModes": ["remote-notification"]
       }
     },
     "android": {

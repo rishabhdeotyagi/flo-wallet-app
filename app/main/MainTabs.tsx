@@ -5,7 +5,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS, FONTS } from "../../src/theme";
 
-import HomeScreen from "./HomeScreen";
+import HomeStack from "./HomeStack";
 import TransactionsStack from "./TransactionsStack";
 import AnalyticsScreen from "./AnalyticsScreen";
 import ProfileScreen from "./ProfileScreen";
@@ -32,7 +32,7 @@ export default function MainTabs() {
         },
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Home" component={HomeStack} />
       <Tab.Screen name="Transactions" component={TransactionsStack} />
       <Tab.Screen name="Analytics" component={AnalyticsScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />

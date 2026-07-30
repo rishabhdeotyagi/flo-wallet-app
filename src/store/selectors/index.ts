@@ -31,6 +31,13 @@ export const selectTotalSpent = createSelector(
     .reduce((sum, t) => sum + t.amount, 0)
 );
 
+// ── Notification selectors ──────────────────────────────────
+export const selectNotifications = (state: RootState) => state.notifications.items;
+export const selectUnreadCount = createSelector(
+  selectNotifications,
+  (notifications) => notifications.filter(n => !n.read).length
+);
+
 // User selectors
 export const selectUser            = (state: RootState) => state.user.data;
 export const selectIsAuthenticated = (state: RootState) => state.user.isAuthenticated;

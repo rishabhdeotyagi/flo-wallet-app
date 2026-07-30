@@ -91,3 +91,10 @@ export const MOCK_CONTACTS: import('../types').Contact[] = [
   { id: 'c4', name: 'Neha Verma',    phone: '9876543213', upiId: 'neha@upi'   },
   { id: 'c5', name: 'Karan Mehta',   phone: '9876543214', upiId: 'karan@upi'  },
 ];
+
+export const MOCK_BUDGETS: Record<string, number> = {
+  food:          3000,
+  transport:     2000,
+  shopping:      5000,
+  entertainment: 1500,
+};

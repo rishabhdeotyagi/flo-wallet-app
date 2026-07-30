@@ -16,6 +16,9 @@ import { useDispatch } from "react-redux";
 import { addTransaction } from "../../src/store/slices/transactionSlice";
 import { deductFunds } from "../../src/store/slices/walletSlice";
 import { COLORS, FONTS, SPACING, RADIUS } from "../../src/theme";
+import { notificationService } from "../../src/services/notificationService";
+import { MOCK_BUDGETS } from "../../src/constants";
+import { useTransactions } from "../../src/hooks/useTransactions";
 
 const { width } = Dimensions.get("window");
 const TRACK_WIDTH = width - SPACING.lg * 2;
@@ -29,6 +32,7 @@ export default function ConfirmPaymentScreen({ route, navigation }: any) {
   const [isDone, setIsDone] = useState(false);
 
   const translateX = useSharedValue(0);
+  const allTransactions = useTransactions();
 
   // ── Prevent back navigation while processing ────────────
   useEffect(() => {
@@ -47,19 +51,35 @@ export default function ConfirmPaymentScreen({ route, navigation }: any) {
 
     setTimeout(() => {
       dispatch(deductFunds(amount));
-      dispatch(
-        addTransaction({
-          id: `txn_${Date.now()}`,
-          type: "debit",
-          amount,
-          title: `Sent to ${contact.name}`,
-          description: `Payment to ${contact.upiId}`,
-          category: "other",
-          timestamp: new Date().toISOString(),
-          status: "success",
-          reference: `REF${Date.now()}`,
-        }),
-      );
+
+      const newTransaction = {
+        id: `txn_${Date.now()}`,
+        type: "debit" as const,
+        amount,
+        title: `Sent to ${contact.name}`,
+        description: `Payment to ${contact.upiId}`,
+        category: "other" as const,
+        timestamp: new Date().toISOString(),
+        status: "success" as const,
+        reference: `REF${Date.now()}`,
+      };
+
+      dispatch(addTransaction(newTransaction));
+      notificationService.notifyPaymentSuccess(amount, contact.name);
+
+      // ── Budget check for 'other' category (simplified demo) ──
+      const categoryBudget = MOCK_BUDGETS["other"];
+      if (categoryBudget) {
+        const categorySpent =
+          allTransactions
+            .filter((t) => t.category === "other" && t.type === "debit")
+            .reduce((sum, t) => sum + t.amount, 0) + amount;
+
+        const percentUsed = Math.round((categorySpent / categoryBudget) * 100);
+        if (percentUsed >= 80) {
+          notificationService.notifyBudgetAlert("spending", percentUsed);
+        }
+      }
 
       setIsProcessing(false);
       setIsDone(true);

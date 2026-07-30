@@ -21,6 +21,8 @@ import QuickActions from "../../src/components/QuickActions";
 import SpendingChart from "../../src/components/SpendingChart";
 import TransactionItem from "../../src/components/TransactionItem";
 import { COLORS, FONTS, SPACING } from "../../src/theme";
+import { useSelector } from "react-redux";
+import { selectUnreadCount } from "../../src/store/selectors";
 
 const WEEKLY_SPENDING = [420, 680, 350, 890, 610, 340, 720];
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -29,6 +31,7 @@ export default function HomeScreen({ navigation }: any) {
   const insets = useSafeAreaInsets();
   const { balance, isBalanceHidden } = useBalance();
   const recentTransactions = useRecentTransactions();
+  const unreadCount = useSelector(selectUnreadCount);
 
   // ── Pull-to-refresh state ──────────────────────────────
   const [refreshing, setRefreshing] = useState(false);
@@ -87,13 +90,16 @@ export default function HomeScreen({ navigation }: any) {
             <Text style={styles.greeting}>Good morning 👋</Text>
             <Text style={styles.userName}>Rishabh</Text>
           </View>
-          <TouchableOpacity style={styles.notifBtn}>
+          <TouchableOpacity
+            style={styles.notifBtn}
+            onPress={() => navigation.navigate("Notifications")}
+          >
             <Ionicons
               name="notifications-outline"
               size={22}
               color={COLORS.textPrimary}
             />
-            <View style={styles.notifDot} />
+            {unreadCount > 0 && <View style={styles.notifDot} />}
           </TouchableOpacity>
         </View>
 
