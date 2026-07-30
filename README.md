@@ -18,7 +18,7 @@ Flo is a CRED/PhonePe-style digital wallet covering the full core loop of a cons
 
 <p>
   <img src="./assets/screenshots/home.png" width="200" />
-  <img src="./assets/screenshots/send-money.png" width="200" />
+  <img src="./assets/screenshots/profile.png" width="200" />
   <img src="./assets/screenshots/analytics.png" width="200" />
   <img src="./assets/screenshots/qr-scanner.png" width="200" />
 </p>
